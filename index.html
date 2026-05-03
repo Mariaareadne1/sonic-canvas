@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SonicCanvas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <div id="canvas-container">
+      <canvas id="canvas"></canvas>
+    </div>
+
+    <div id="panel">
+
+      <!-- SONG -->
+      <section class="panel-section">
+        <div class="section-label">SONG</div>
+        <div id="filename" class="filename">no file loaded</div>
+        <div id="progress-bar-container" class="progress-bar-container">
+          <div id="progress-bar-fill" class="progress-bar-fill"></div>
+        </div>
+        <div id="time-display" class="time-display">0:00 / 0:00</div>
+        <div class="button-row">
+          <label for="file-input" class="btn">upload mp3</label>
+          <input type="file" id="file-input" accept=".mp3,audio/*" style="display:none">
+          <button id="play-btn" class="btn">▶ play</button>
+        </div>
+      </section>
+
+      <!-- PALETTE -->
+      <section class="panel-section">
+        <div class="section-label">PALETTE</div>
+        <div class="color-row">
+          <span class="color-label">bass</span>
+          <input type="color" id="color-bass">
+          <span class="color-hint">low freq</span>
+        </div>
+        <div class="color-row">
+          <span class="color-label">mid</span>
+          <input type="color" id="color-mid">
+          <span class="color-hint">mid freq</span>
+        </div>
+        <div class="color-row">
+          <span class="color-label">treble</span>
+          <input type="color" id="color-treble">
+          <span class="color-hint">high freq</span>
+        </div>
+        <div class="slider-row">
+          <span class="slider-label">beat hue shift</span>
+          <input type="range" id="beat-hue-shift" min="0" max="60" value="20">
+          <span class="slider-value" id="beat-hue-value">20</span>
+        </div>
+      </section>
+
+      <!-- LAYERS -->
+      <section class="panel-section">
+        <div class="section-label">LAYERS</div>
+
+        <div class="layer-row" data-layer="cymatics">
+          <button class="toggle-pill active">on</button>
+          <span class="layer-name">cymatics</span>
+          <input type="range" class="opacity-slider" min="0" max="100" value="55">
+          <span class="dist-label">d</span>
+          <input type="range" class="dist-slider" min="0" max="100" value="30">
+        </div>
+
+        <div class="layer-row" data-layer="mel">
+          <button class="toggle-pill active">on</button>
+          <span class="layer-name">mel</span>
+          <input type="range" class="opacity-slider" min="0" max="100" value="85">
+          <span class="dist-label">d</span>
+          <input type="range" class="dist-slider" min="0" max="100" value="10">
+        </div>
+
+        <div class="layer-row" data-layer="lissajous">
+          <button class="toggle-pill active">on</button>
+          <span class="layer-name">lissajous</span>
+          <input type="range" class="opacity-slider" min="0" max="100" value="55">
+          <span class="dist-label">d</span>
+          <input type="range" class="dist-slider" min="0" max="100" value="20">
+        </div>
+
+        <div class="layer-row" data-layer="mandala">
+          <button class="toggle-pill active">on</button>
+          <span class="layer-name">mandala</span>
+          <input type="range" class="opacity-slider" min="0" max="100" value="85">
+          <span class="dist-label">d</span>
+          <input type="range" class="dist-slider" min="0" max="100" value="15">
+        </div>
+      </section>
+
+      <!-- GLOBAL -->
+      <section class="panel-section">
+        <div class="section-label">GLOBAL</div>
+        <div class="slider-row">
+          <span class="slider-label">distortion</span>
+          <input type="range" id="global-distortion" min="0" max="100" value="20">
+          <span class="slider-value" id="global-distortion-value">20</span>
+        </div>
+        <div class="slider-row">
+          <span class="slider-label">smoothing</span>
+          <input type="range" id="global-smoothing" min="0" max="100" value="88">
+          <span class="slider-value" id="global-smoothing-value">88</span>
+        </div>
+        <div class="slider-row">
+          <span class="slider-label">intensity</span>
+          <input type="range" id="global-intensity" min="0" max="100" value="60">
+          <span class="slider-value" id="global-intensity-value">60</span>
+        </div>
+      </section>
+
+      <!-- CAPTURES -->
+      <section class="panel-section">
+        <div class="section-label">CAPTURES</div>
+        <div id="captures-grid" class="captures-grid"></div>
+        <div class="button-row">
+          <button id="capture-btn" class="btn">⬤ capture</button>
+          <span style="font-size:9px;color:#2c2c2a">or spacebar</span>
+        </div>
+      </section>
+
+      <!-- EXPORT -->
+      <section class="panel-section">
+        <div class="section-label">EXPORT</div>
+        <div class="button-row">
+          <button id="export-png-btn" class="btn">export PNG</button>
+          <button class="btn" disabled title="coming in v2">export video</button>
+        </div>
+      </section>
+
+    </div>
+  </div>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
